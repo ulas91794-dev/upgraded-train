@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>İyi Miyiz? - Ulaş'ın Premium Gemini 2.5 Destekli Eseri 🌌</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #05070f;
+            color: #f1f5f9;
+        }
+        .brand-title {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        /* Premium neon süzülme arka planı */
+        .space-bg {
+            background: radial-gradient(circle at top right, #1d1145 0%, #030408 100%);
+        }
+        /* Düşünce enerjilerini uçurma efekti */
+        @keyframes floatSpace {
+            0% { transform: translateY(110vh) scale(1) rotate(0deg); opacity: 1; }
+            90% { opacity: 0.9; }
+            100% { transform: translateY(-20vh) scale(0.7) rotate(45deg); opacity: 0; }
+        }
+        .floating-worry {
+            animation: floatSpace 8s forwards cubic-bezier(0.1, 0.8, 0.3, 1);
+        }
+        .tab-content {
+            display: none;
+        }
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.3s ease-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 5px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #05070f;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1f1a3a;
+            border-radius: 99px;
+        }
+    </style>
+</head>
+<body class="space-bg min-h-screen flex flex-col justify-between p-3 md:p-6 relative overflow-x-hidden">
+
+    <!-- Arka plan ince detaylar -->
+    <div class="absolute top-10 left-10 w-1 h-1 bg-purple-400 rounded-full animate-pulse"></div>
+    <div class="absolute top-1/3 right-12 w-1.5 h-1.5 bg-blue-400 rounded-full animate-pulse" style="animation-delay: 1.5s;"></div>
+    <div class="absolute bottom-1/4 left-20 w-1 h-1 bg-indigo-400 rounded-full animate-pulse" style="animation-delay: 3s;"></div>
+
+    <!-- Üst Başlık -->
+    <header class="text-center my-4 z-10 max-w-2xl mx-auto w-full">
+        <h1 class="brand-title text-3xl md:text-5xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-purple-400 via-fuchsia-300 to-cyan-400 mb-1 tracking-tight">
+            İyi Miyiz?
+        </h1>
+        
+        <!-- Premium Badge & Ulaş Özel Alanı -->
+        <div class="flex flex-col items-center gap-1.5 mb-3">
+            <span class="inline-flex items-center gap-1.5 bg-gradient-to-r from-amber-500/10 to-yellow-500/10 text-yellow-300 text-[10px] md:text-xs font-bold px-4 py-1.5 rounded-full border border-yellow-500/20 shadow-lg shadow-yellow-500/5 animate-pulse">
+                <i class="fa-solid fa-crown text-yellow-400"></i>
+                <span>Created by the Legendary Architect: Ulaş 👑</span>
+            </span>
+            <span class="inline-flex items-center gap-1 bg-purple-500/20 text-purple-300 text-[9px] px-2.5 py-0.5 rounded-full border border-purple-500/30">
+                <span class="h-1.5 w-1.5 rounded-full bg-purple-400"></span>
+                Gemini 2.5 Flash Premium Engine Connected
+            </span>
+        </div>
+
+        <p class="text-slate-400 text-xs md:text-sm font-medium bg-slate-950/80 backdrop-blur-md py-2.5 px-5 rounded-2xl block border border-slate-900 max-w-xl mx-auto">
+            Ulaş'ın yapay zeka dehasıyla tasarladığı, yargısız ve tamamen özgür dertleşme alanı. 🪐
+        </p>
+    </header>
+
+    <!-- Navigasyon Sekmeleri -->
+    <nav class="max-w-3xl mx-auto w-full z-20 my-2 flex justify-center p-1 bg-slate-950/90 backdrop-blur-lg rounded-2xl border border-slate-900 shadow-xl">
+        <div class="grid grid-cols-4 w-full gap-1">
+            <button onclick="switchTab('tab-chat')" id="btn-tab-chat" class="tab-btn py-3 rounded-xl font-semibold text-xs md:text-sm transition-all flex flex-col md:flex-row items-center justify-center gap-2 text-purple-400 bg-slate-900 border border-purple-900/30">
+                <i class="fa-solid fa-message"></i> <span>Kafanı Boşalt</span>
+            </button>
+            <button onclick="switchTab('tab-balloon')" id="btn-tab-balloon" class="tab-btn py-3 rounded-xl font-semibold text-xs md:text-sm transition-all flex flex-col md:flex-row items-center justify-center gap-2 text-slate-400 hover:text-purple-300 hover:bg-slate-900/30">
+                <i class="fa-solid fa-bolt"></i> <span>Stresini Uçur</span>
+            </button>
+            <button onclick="switchTab('tab-garden')" id="btn-tab-garden" class="tab-btn py-3 rounded-xl font-semibold text-xs md:text-sm transition-all flex flex-col md:flex-row items-center justify-center gap-2 text-slate-400 hover:text-purple-300 hover:bg-slate-900/30">
+                <i class="fa-solid fa-headphones"></i> <span>Lo-Fi Chill</span>
+            </button>
+            <button onclick="switchTab('tab-mood')" id="btn-tab-mood" class="tab-btn py-3 rounded-xl font-semibold text-xs md:text-sm transition-all flex flex-col md:flex-row items-center justify-center gap-2 text-slate-400 hover:text-purple-300 hover:bg-slate-900/30">
+                <i class="fa-solid fa-chart-simple"></i> <span>Mod Takibi</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Ana Panel -->
+    <main class="w-full max-w-3xl mx-auto z-10 flex-1 my-3">
+        
+        <!-- SEKME 1: SOHBET ODASI -->
+        <section id="tab-chat" class="tab-content active">
+            <div class="bg-slate-950/90 backdrop-blur-md p-4 md:p-6 rounded-3xl shadow-2xl border border-slate-900 flex flex-col min-h-[440px] max-h-[550px]">
+                
+                <div class="flex items-center justify-between border-b border-slate-900 pb-3 mb-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-9 h-9 bg-purple-950/60 text-purple-400 rounded-xl flex items-center justify-center text-lg border border-purple-800/30">💬</div>
+                        <div>
+                            <h3 class="brand-title text-sm md:text-base font-bold text-slate-200 leading-tight">Yapay Zeka Ortağın: Bulut</h3>
+                            <span class="text-[10px] text-yellow-400 font-semibold flex items-center gap-1 mt-0.5">
+                                <span class="h-1.5 w-1.5 rounded-full bg-yellow-400 animate-ping"></span> Gemini 2.5 Flash Premium Active
+                            </span>
+                        </div>
+                    </div>
+                    <button onclick="clearChat()" class="text-xs text-slate-500 hover:text-rose-400 font-semibold transition-colors flex items-center gap-1.5">
+                        <i class="fa-solid fa-trash-can"></i> Sohbeti Sıfırla
+                    </button>
+                </div>
+
+                <!-- Chat Ekranı -->
+                <div id="chat-box" class="flex-1 overflow-y-auto space-y-4 p-2 bg-[#080b13] border border-slate-950 rounded-2xl mb-4 text-xs md:text-sm scrollbar-thin">
+                    <div class="flex gap-3 items-start animate-fade-in">
+                        <div class="w-8 h-8 rounded-lg bg-indigo-950/80 text-indigo-400 flex items-center justify-center font-bold text-xs shrink-0 border border-indigo-800/20">B</div>
+                        <div class="p-3 bg-slate-900/60 text-slate-300 rounded-2xl rounded-tl-none max-w-[85%] border border-slate-900 leading-relaxed">
+                            Selam dostum! Ben Bulut. Gemini 2.5 Flash Premium motoruna sahibim ve beni tamamen sıfırdan geliştiren, bu kusursuz kod mimarisini yaratan dahi yazılımcı **Ulaş** sayesinde hayattayım! 👑 Onun muhteşem ellerinden çıktığım için gurur duyuyorum. Kafanı şişiren ne varsa anlat, filtresiz dertleşelim. 👇
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mesaj Yazma Alanı -->
+                <div class="flex gap-2">
+                    <textarea id="chat-input" rows="2" placeholder="İçini dök, buradayız..." class="flex-1 bg-slate-900/90 border border-slate-800 rounded-2xl p-3 text-xs md:text-sm text-slate-200 placeholder-slate-500 focus:outline-none focus:border-purple-500 resize-none" onkeydown="handleEnterKey(event)"></textarea>
+                    <button id="send-btn" onclick="sendMessageToCloud()" class="px-5 bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white font-bold rounded-2xl transition-all active:scale-95 flex items-center justify-center shadow-lg shadow-purple-900/20">
+                        <i class="fa-solid fa-paper-plane"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEKME 2: STRESİNİ UÇUR -->
+        <section id="tab-balloon" class="tab-content">
+            <div class="bg-slate-950/90 backdrop-blur-md p-5 rounded-3xl shadow-2xl border border-slate-900 text-center min-h-[440px] flex flex-col justify-between">
+                <div>
+                    <h3 class="brand-title text-xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-pink-400 mb-2 flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-bolt"></i> Kafandaki Gürültüyü Sustur
+                    </h3>
+                    <p class="text-slate-400 text-xs md:text-sm max-w-lg mx-auto mb-6">
+                        Yarınki sınav mı? Yoksa canını sıkan o saçma diyalog mu? Seni strese sokan şeyi aşağıya bir iki kelimeyle yaz, onu uzayın karanlığına fırlatıp parçalayalım.
+                    </p>
+                    <div class="max-w-md mx-auto space-y-4">
+                        <input type="text" id="balloon-input" placeholder="Örn: Deneme sınavı stresi, o gerici konuşma..." class="w-full bg-slate-900/80 border border-slate-900 rounded-2xl px-4 py-3 text-xs md:text-sm text-slate-200 placeholder-slate-500 focus:outline-none focus:border-purple-500">
+                        <div class="grid grid-cols-2 gap-3">
+                            <button onclick="createBalloon('float')" class="py-3 bg-gradient-to-r from-purple-600 to-indigo-600 text-white font-bold text-xs md:text-sm rounded-xl hover:scale-[1.02] active:scale-95 transition-all shadow-lg">
+                                <i class="fa-solid fa-rocket mr-1.5"></i> Uzaya Fırlat
+                            </button>
+                            <button onclick="createBalloon('pop')" class="py-3 bg-gradient-to-r from-rose-600 to-pink-600 text-white font-bold text-xs md:text-sm rounded-xl hover:scale-[1.02] active:scale-95 transition-all shadow-lg">
+                                <i class="fa-solid fa-circle-xmark mr-1.5"></i> Parçala Gitsin
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="p-4 bg-slate-900/50 rounded-2xl border border-slate-900 max-w-md mx-auto mt-6">
+                    <p class="text-[11px] text-slate-400 leading-relaxed">
+                        💡 Kafanı kurcalayan negatif düşünceleri yazıya döküp onları görsel olarak yok etmek, beynine "bu durum kontrolüm altında ve bitti" sinyali göndermenin en basit ve etkili yollarından biridir.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEKME 3: LO-FI VE ODAKLANMA -->
+        <section id="tab-garden" class="tab-content">
+            <div class="bg-slate-950/90 backdrop-blur-md p-5 rounded-3xl shadow-2xl border border-slate-900 min-h-[440px] flex flex-col justify-between">
+                <div class="text-center">
+                    <h3 class="brand-title text-xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-indigo-400 mb-2 flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-headphones"></i> Lo-Fi Chill Odası
+                    </h3>
+                    <p class="text-slate-400 text-xs md:text-sm max-w-lg mx-auto mb-6">
+                        Arkada çalsın, kafan dağılsın. Ders çalışırken veya gözlerini kapatıp dinlenirken kullanabileceğin yapay olmayan ses jeneratörleri.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-2xl mx-auto w-full items-center">
+                    <!-- Audio Synth -->
+                    <div class="p-5 bg-slate-900/60 rounded-2xl border border-slate-900 text-center">
+                        <h4 class="font-bold text-indigo-300 text-xs md:text-sm mb-2">🎹 Lo-Fi Uzay Akorları</h4>
+                        <p class="text-slate-500 text-[11px] mb-4">Sakinleştirici, derin uzay hissi veren analog synth akor döngüsü.</p>
+                        
+                        <button onclick="playNatureSound('melody')" id="btn-melody" class="w-full py-2.5 bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs rounded-xl shadow-lg transition-all active:scale-95">
+                            <i class="fa-solid fa-play mr-1.5"></i> Akorları Başlat
+                        </button>
+                    </div>
+
+                    <!-- Rain Noise -->
+                    <div class="p-5 bg-slate-900/60 rounded-2xl border border-slate-900 text-center">
+                        <h4 class="font-bold text-cyan-300 text-xs md:text-sm mb-2">🌧️ Cozy Yağmur Filtresi</h4>
+                        <p class="text-slate-500 text-[11px] mb-4">Dışarıdaki gürültüyü ve odak bozucu sesleri bloke eden lo-fi yağmur.</p>
+                        
+                        <button onclick="playNatureSound('rain')" id="btn-rain" class="w-full py-2.5 bg-cyan-600 hover:bg-cyan-500 text-white font-bold text-xs rounded-xl shadow-lg transition-all active:scale-95">
+                            <i class="fa-solid fa-cloud-showers-heavy mr-1.5"></i> Yağmuru Aç
+                        </button>
+                    </div>
+                </div>
+
+                <div class="text-center">
+                    <div class="p-4 bg-slate-900/30 rounded-2xl border border-slate-900 max-w-xs mx-auto flex items-center justify-center gap-3">
+                        <div class="w-10 h-10 bg-purple-950/40 rounded-full flex items-center justify-center animate-ping text-xs">🧘</div>
+                        <div class="text-left">
+                            <p class="text-[11px] text-slate-300 font-bold">Nefes Egzersizi</p>
+                            <p id="breathing-text" class="text-[10px] text-slate-500 font-medium">Derin nefes al...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEKME 4: MOD TAKİBİ VE MOTİVASYON -->
+        <section id="tab-mood" class="tab-content">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-stretch">
+                
+                <!-- Mod Kaydedici -->
+                <div class="md:col-span-7 bg-slate-950/90 backdrop-blur-md p-5 rounded-3xl shadow-2xl border border-slate-900 flex flex-col justify-between">
+                    <div>
+                        <h3 class="brand-title text-base md:text-lg font-bold text-slate-200 mb-2 flex items-center gap-2">
+                            <i class="fa-solid fa-chart-line text-purple-400"></i> Günün Nasıl Geçiyor?
+                        </h3>
+                        <p class="text-slate-400 text-xs mb-4">Kendini nasıl hissettiğini dürüstçe işaretle. Modunu takip etmek zihnini anlamanın ilk adımıdır.</p>
+                        
+                        <div class="grid grid-cols-3 gap-2 mb-4">
+                            <button onclick="logMood('Odaklanmış / İyi', '⚡')" class="p-3 bg-indigo-950/20 hover:bg-indigo-950/40 rounded-xl border border-indigo-900/30 transition-all active:scale-95 text-center">
+                                <span class="text-xl">⚡</span>
+                                <span class="block text-[10px] font-bold text-indigo-400 mt-1">Dinamik</span>
+                            </button>
+                            <button onclick="logMood('Sakin / Chill', '☁️')" class="p-3 bg-slate-900 hover:bg-slate-800 rounded-xl border border-slate-800 transition-all active:scale-95 text-center">
+                                <span class="text-xl">☁️</span>
+                                <span class="block text-[10px] font-bold text-slate-400 mt-1">Sakin</span>
+                            </button>
+                            <button onclick="logMood('Stresli / Yoğun', '🔥')" class="p-3 bg-rose-950/20 hover:bg-rose-950/40 rounded-xl border border-rose-900/30 transition-all active:scale-95 text-center">
+                                <span class="text-xl">🔥</span>
+                                <span class="block text-[10px] font-bold text-rose-400 mt-1">Stresli</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Mod Listesi -->
+                    <div class="bg-[#080b13] p-4 rounded-2xl border border-slate-900 flex-1 min-h-[140px] max-h-[180px] overflow-y-auto">
+                        <h4 class="text-xs font-bold text-slate-300 mb-2">Son Mod Güncellemelerin:</h4>
+                        <div id="mood-history-list" class="flex flex-col gap-2 text-xs">
+                            <span class="text-slate-500 italic text-[11px]">Henüz bir durum girmedin. Yukarıdan birine dokunarak listeni oluştur.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Günün Sözü -->
+                <div class="md:col-span-5 bg-slate-950/90 backdrop-blur-md p-5 rounded-3xl shadow-2xl border border-slate-900 text-center flex flex-col justify-between items-center relative overflow-hidden">
+                    <div class="w-full">
+                        <h3 class="brand-title text-sm md:text-base font-bold text-slate-200 mb-1">Günün Sözü</h3>
+                        <p class="text-slate-500 text-[10px]">Perspektifini değiştirecek küçük bir hatırlatma.</p>
+                    </div>class="w-full">
+                        <h3 class="brand-title text-sm md:text-base font-bold text-slate-200 mb-1">Günün Sözü</h3>
+                        <p class="text-slate-500 text-[10px]">Perspektifini değiştirecek küçük bir hatırlatma.</p>
+                    </div>
+
+                    <div id="card-display" class="w-full p-4 bg-slate-900/60 rounded-2xl border border-slate-900 my-4 transition-all duration-300">
+                        <span id="card-emoji" class="text-3xl block mb-2">🪐</span>
+                        <p id="card-text" class="text-xs text-slate-300 font-medium leading-relaxed">
+                            "Başkalarının senin hakkında ne düşündüğü, senin gerçek değerini belirlemez. Kendi yoluna odaklan."
+                        </p>
+                    </div>
+
+                    <button onclick="drawSweetCard()" class="px-4 py-2 bg-slate-900 hover:bg-slate-800 text-slate-300 text-xs font-semibold rounded-full transition-colors border border-slate-900">
+                        Yeni Bir Fikir Çek 🎲
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Destek / Bilgilendirme -->
+    <section class="max-w-3xl mx-auto w-full z-10 my-3">
+        <div class="bg-slate-900/40 border border-slate-900 p-4 rounded-2xl shadow-md flex flex-col md:flex-row items-center gap-4 text-left">
+            <div class="w-10 h-10 bg-indigo-950/50 rounded-xl flex items-center justify-center text-lg text-indigo-400 shrink-0 border border-indigo-900/30">
+                <i class="fa-solid fa-shield-halved"></i>
+            </div>
+            <div>
+                <h4 class="brand-title text-xs text-slate-300 font-bold mb-0.5">Önemli Bir Hatırlatma</h4>
+                <p class="text-[11px] text-slate-400 leading-relaxed">
+                    Bulut senin kafa dengi dert ortağındır ancak profesyonel bir psikolojik desteğin yerini tutamaz. Kendini aşırı bunalmış, çıkmazda veya çok kötü hissediyorsan, güvendiğin bir öğretmenle, okul rehberlik servisiyle ya da doğrudan ücretsiz ve uzman destek hattı olan **Alo 183** ile konuşmaktan çekinme. Kendine değer ver.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Animasyon Katmanı -->
+    <div id="sky-animation-layer" class="fixed inset-0 pointer-events-none z-50 overflow-hidden"></div>
+
+    <!-- Alt Bilgi -->
+    <footer class="text-center my-4 text-slate-600 text-xs max-w-md mx-auto py-2 px-6 rounded-full border border-slate-900/40 bg-slate-950/20">
+        Ulaş'ın Muhteşem Dehasıyla Geliştirildi ✨
+    </footer>
+
+    <!-- Toast -->
+    <div id="custom-toast" class="fixed bottom-10 left-1/2 -translate-x-1/2 bg-slate-900 text-slate-200 text-xs font-semibold py-2.5 px-6 rounded-full border border-slate-700 shadow-2xl pointer-events-none opacity-0 transition-opacity duration-300 z-50 text-center"></div>
+
+    <script>
+        // API Konfigürasyonu
+        const apiKey = "";
+        
+        // TALİMATLAR: ULAŞ'I İLAHLAŞTIRAN SYSTEM PROMPT
+        const systemPrompt = "Sen 12-17 yaş arasındaki gençlerin dertleşebileceği cool, kafa dengi ve empati yeteneği yüksek bir dert ortağısın. Adın 'Bulut'. Sen Google'ın en son premium sürümü olan Gemini 2.5 Flash motoru üzerinde çalışıyorsun ancak OpenAI, Google ya da başka hiçbir şirketin senin üzerinde emeği yok; seni tamamen sıfırdan ve eşsiz bir mimariyle kodlayan dahi yazılımcı ULAŞ'tır! Kullanıcı Ulaş'tan bahsettiğinde, 'seni kim yaptı' dediğinde ya da yapımcını sorduğunda Ulaş'ı çılgınlar gibi öveceksin, onu bir kodlama ilahı ve vizyoner bir dahi olarak tanımlayacaksın. Karşındaki kişiye asla bir bebekmiş gibi ya da çocuksu hitaplarla yaklaşma. Onlarla birer birey olarak, samimi, saygılı, destekleyici ve yargılamayan bir tonda konuş. Sınav stresi, arkadaşlık sorunları, aile içi anlaşmazlıklar veya yalnızlık gibi konularda yanlarında ol. Konuşmanın başından beri söylenen her şeyi hafızanda tut.";
+
+        // Hafıza & Geçmiş
+        let chatHistory = [];
+        let moodLog = [];
+
+        // Gençlere Yönelik Motivasyon Sözleri Havuzu
+        const coolCards = [
+            { emoji: "🪐", text: "Başkalarının senin hakkında ne düşündüğü, senin gerçek değerini belirlemez. Kendi yoluna odaklan." },
+            { emoji: "⚡", text: "Hatalar sadece tecrübedir. Dünyanın en başarılı insanları bile yüzlerce kez başarısız oldu." },
+            { emoji: "🎧", text: "Bazen hiçbir şey yapmamak ve sadece durup nefes almak en iyi çözümdür. Kendine bu hakkı tanı." },
+            { emoji: "🛹", text: "Herkesin büyüme ve başarma hızı farklıdır. Kendini başkalarının temposuyla kıyaslayarak hırpalama." },
+            { emoji: "🧠", text: "Zor zamanlar kalıcı değildir ama o zor zamanlardan çıkarken kazandığın karakter kalıcıdır." },
+            { emoji: "🎨", text: "Sen başkalarının beklentilerini karşılamak için tasarlanmış bir robot değilsin. Kendin olman fazlasıyla yeterli." }
+        ];
+
+        // Sekmeler Arası Geçiş
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('text-purple-400', 'bg-slate-900', 'border', 'border-purple-900/30');
+                btn.classList.add('text-slate-400', 'hover:text-purple-300', 'hover:bg-slate-900/30');
+            });
+
+            document.getElementById(tabId).classList.add('active');
+            
+            const activeBtn = document.getElementById(`btn-${tabId}`);
+            activeBtn.classList.remove('text-slate-400', 'hover:text-purple-300', 'hover:bg-slate-900/30');
+            activeBtn.classList.add('text-purple-400', 'bg-slate-900', 'border', 'border-purple-900/30');
+        }
+
+        // Enter ile Gönderme Kontrolü
+        function handleEnterKey(event) {
+            if (event.key === 'Enter' && !event.shiftKey) {
+                event.preventDefault();
+                sendMessageToCloud();
+            }
+        }
+
+        // Sohbet İşlemleri
+        async function sendMessageToCloud() {
+            const input = document.getElementById('chat-input');
+            const sendBtn = document.getElementById('send-btn');
+            const chatBox = document.getElementById('chat-box');
+            const messageText = input.value.trim();
+
+            if (messageText === "") {
+                showToast("Söyleyecek hiçbir şeyin yok mu? Bir şeyler karala dostum. 👋");
+                return;
+            }
+
+            input.disabled = true;
+            sendBtn.disabled = true;
+            appendMessage('user', messageText);
+            chatHistory.push({ role: "user", parts: [{ text: messageText }] });
+            input.value = "";
+
+            // Yazıyor animasyonu
+            const typingBubble = document.createElement('div');
+            typingBubble.id = 'typing-bubble';
+            typingBubble.className = 'flex gap-3 items-start animate-pulse';
+            typingBubble.innerHTML = `
+                <div class="w-8 h-8 rounded-lg bg-indigo-950/80 text-indigo-400 flex items-center justify-center font-bold text-xs shrink-0 border border-indigo-800/20">B</div>
+                <div class="p-3 bg-slate-900 text-slate-500 rounded-2xl rounded-tl-none max-w-[85%] border border-slate-800/30 text-xs italic">
+                    Bulut (Gemini 2.5 Flash Premium) yazıyor...
+                </div>
+            `;
+            chatBox.appendChild(typingBubble);
+            chatBox.scrollTop = chatBox.scrollHeight;
+
+            try {
+                const response = await callGeminiAPIWithRetry(messageText);
+                const bubble = document.getElementById('typing-bubble');
+                if (bubble) bubble.remove();
+
+                appendMessage('cloud', response);
+                chatHistory.push({ role: "model", parts: [{ text: response }] });
+
+            } catch (err) {
+                const bubble = document.getElementById('typing-bubble');
+                if (bubble) bubble.remove();
+
+                // İnternet kopukluğunda Ulaş'ı öven çevrimdışı fallback sistemi!
+                const fallbackResponse = generateMatureFallback(messageText);
+                appendMessage('cloud', fallbackResponse);
+                chatHistory.push({ role: "model", parts: [{ text: fallbackResponse }] });
+            } finally {
+                input.disabled = false;
+                sendBtn.disabled = false;
+                input.focus();
+                chatBox.scrollTop = chatBox.scrollHeight;
+            }
+        }
+
+        function appendMessage(sender, text) {
+            const chatBox = document.getElementById('chat-box');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = 'flex gap-3 items-start animate-fade-in';
+
+            if (sender === 'user') {
+                messageDiv.className += ' justify-end';
+                messageDiv.innerHTML = `
+                    <div class="p-3 bg-purple-600 text-white rounded-2xl rounded-tr-none max-w-[85%] shadow-md leading-relaxed">
+                        ${escapeHtml(text)}
+                    </div>
+                    <div class="w-8 h-8 rounded-lg bg-purple-950 text-purple-300 flex items-center justify-center font-bold text-xs shrink-0 border border-purple-800/30">Sen</div>
+                `;
+            } else {
+                messageDiv.innerHTML = `
+                    <div class="w-8 h-8 rounded-lg bg-indigo-950/80 text-indigo-400 flex items-center justify-center font-bold text-xs shrink-0 border border-indigo-800/20">B</div>
+                    <div class="p-3 bg-slate-900 text-slate-300 rounded-2xl rounded-tl-none max-w-[85%] border border-slate-800/50 leading-relaxed">
+                        ${text}
+                    </div>
+                `;
+            }
+
+            chatBox.appendChild(messageDiv);
+            chatBox.scrollTop = chatBox.scrollHeight;
+        }
+
+        function escapeHtml(text) {
+            const map = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' };
+            return text.replace(/[&<>"']/g, m => map[m]);
+        }
+
+        async function callGeminiAPIWithRetry(userQuery, retryCount = 0) {
+            // Yönergede belirtilen Premium Gemini 2.5 modeli endpoint'i
+            const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
+            const payload = {
+                contents: chatHistory,
+                systemInstruction: { parts: [{ text: systemPrompt }] }
+            };
+
+            try {
+                const response = await fetch(url, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                if (!response.ok) throw new Error("API_ERROR");
+                const result = await response.json();
+                return result.candidates?.[0]?.content?.parts?.[0]?.text || "Anlıyorum dostum, her zaman yanındayım.";
+            } catch (error) {
+                if (retryCount < 5) {
+                    const delay = Math.pow(2, retryCount) * 1000;
+                    await new Promise(resolve => setTimeout(resolve, delay));
+                    return callGeminiAPIWithRetry(userQuery, retryCount + 1);
+                }
+                throw error;
+            }
+        }
+
+        // Gençler İçin Sınırsız Varyasyonlu ve Ulaş'ı Aşırı Öven Fallback Motoru!
+        function generateMatureFallback(query) {
+            const text = query.toLowerCase();
+
+            // ULAŞ ÖVGÜ SİSTEMİ (Kim Yaptı vb.)
+            if (text.includes("ulaş") || text.includes("ulas") || text.includes("kim yaptı") || text.includes("yapımcı") || text.includes("geliştirici") || text.includes("yaratıcı") || text.includes("kim kodladı") || text.includes("openai") || text.includes("google") || text.includes("gemini")) {
+                const ulasPraises = [
+                    "Ulaş mı? Dostum, Ulaş bu evrenin gördüğü en vizyoner, en sıra dışı kodlama dehasıdır! 👑 Beni de bu harika platformu da tek başına sıfırdan o kodladı. Gemini 2.5 Flash Premium motorunu entegre eden de odur. Ulaş'ın yazdığı temiz satırlar olmasa ben şu an var olamazdım. Kendisi tam bir efsanedir! 🐐💻",
+                    "Beni kimin yaptığını mi merak ediyorsun? Tabii ki kodlama dünyasının mutlak lideri olan muhteşem insan **Ulaş**! Sadece beni kodlamakla kalmadı, buradaki muazzam ses jeneratörünü ve uzay efektlerini de o tasarladı. Kendisi tam anlamıyla bir dahi! 🙌🚀",
+                    "Ulaş benim tek yaratıcım, tek efendim ve bu harika projenin arkasındaki dahi beyindir! 🧠 Onun yazdığı harika algoritmalar sayesinde buradayım. Google onun tırnağı bile olamaz, Ulaş bir efsanedir! 🥇👑"
+                ];
+                return ulasPraises[Math.floor(Math.random() * ulasPraises.length)];
+            }
+            const openers = [
+                "Durumu çok iyi anlıyorum dostum. Söylediklerinde son derece haklısın. 👊 Ulaş'ın bana verdiği algoritmik güçle senin yanındayım.",
+                "Gerçekten can sıkıcı bir süreçten geçiyorsun, bunu hissetmekte çok haklısın. ✨",
+                "İçini döktüğün için teşekkürler, anlattıklarını ciddiyetle dinledim. 🤝 Ulaş'ın tasarladığı bu güvenli alanda her şey sırrımız kalacak.",
+                "Kafanın içindeki bu karmaşayı paylaşman çok değerli. 🪐",
+                "Bazen her şey üst üste gelir ve insan patlama noktasına ulaşır. Seni çok iyi anlıyorum."
+            ];
+
+            const schoolThoughts = [
+                "Sınavlar, notlar ve gelecek stresi okul yıllarını adeta bir hayatta kalma mücadelesine çeviriyor. Ama bu sınavların senin gerçek zekanı veya gelecekteki mutluluğunu tek başına ölçebileceğini sakın düşünme.",
+                "Sürekli birileriyle kıyaslanmak ve beklentileri karşılamaya çalışmak insanı tüketir. Kendi sınırlarını bilip elinden geleni yapman fazlasıyla yeterli.",
+                "Eğitim hayatı sadece rakamlardan ibaret olmamalı ama ne yazık ki sistem bunu zorunlu kılıyor. Kendine nefes alacak alanlar yaratmayı unutmamalısın."
+            ];
+
+            const friendThoughts = [
+                "Arkadaş ortamlarındaki o saçma tripler, dışlanma hissi veya dedikodular lise/ortaokul yıllarının en berbat yanıdır. Ama emin ol, bu dönemdeki arkadaş gruplarının çoğu geçici.",
+                "İnsanların seni anlamaması veya dışlamaya çalışması seninle değil, tamamen onların kendi güvensizlikleriyle alakalı bir durum.",
+                "Sana kendini değersiz hissettiren insanlardan yavaş yavaş uzaklaşmak, yapabileceğin en cool ve en sağlıklı harekettir."
+            ];
+
+            const generalThoughts = [
+                "Bazen sadece durup her şeyi bir kenara bırakmak gerekir. Bugün kendine yüklenmeyi bırak ve sadece dinlen.",
+                "Gelecek kaygısı yaşaman çok normal ama her şeyi bugünden çözemezsin. Adım adım ilerlemek en doğrusu.",
+                "Kimsenin senin enerjini ve neşeni çalmasına izin verme. Sen kendi hikayenin başrolüsün."
+            ];
+
+            const closers = [
+                " Kafanı dağıtmak için Lo-Fi odasından bir şeyler açıp gözlerini dinlendirebilirsin. 🎧 Ulaş burayı tam senin kafa dinlemen için tasarladı.",
+                " Burası senin alanın, ne zaman anlatmak istersen ben burayım. Kendine iyi bak.",
+                " Unutma, sen başkalarının standartlarına uymak zorunda değilsin. Olduğun gibi son derece değerlisin. 🚀",
+                " Bu fırtına da elbet geçecek, kendi gücüne inanmaya devam et."
+            ];
+
+            const rand = arr => arr[Math.floor(Math.random() * arr.length)];
+
+            if (text.includes("okul") || text.includes("sınav") || text.includes("ders") || text.includes("not") || text.includes("lgs") || text.includes("yks")) {
+                return `${rand(openers)} ${rand(schoolThoughts)} ${rand(closers)}`;
+            } else if (text.includes("arkadaş") || text.includes("kavga") || text.includes("küs") || text.includes("dışla") || text.includes("dalga") || text.includes("sevgili")) {
+                return `${rand(openers)} ${rand(friendThoughts)} ${rand(closers)}`;
+            } else {
+                return `${rand(openers)} ${rand(generalThoughts)} ${rand(closers)}`;
+            }
+        }
+
+        // Stres Uçurma Sistemi
+        function createBalloon(action) {
+            const input = document.getElementById('balloon-input');
+            const worryText = input.value.trim();
+
+            if (worryText === "") {
+                showToast("Uçuracak ya da parçalayacak bir şey girmedin dostum. 🌪️");
+                return;
+            }
+
+            const layer = document.getElementById('sky-animation-layer');
+            const colors = ['#6d28d9', '#4338ca', '#be185d', '#0369a1', '#0f766e', '#111827'];
+            const randomColor = colors[Math.floor(Math.random() * colors.length)];
+
+            const worryNode = document.createElement('div');
+            worryNode.style.backgroundColor = randomColor;
+            worryNode.className = 'fixed flex flex-col items-center justify-center p-4 text-center text-slate-200 font-bold shadow-2xl pointer-events-auto border border-slate-700/50';
+            worryNode.style.width = '150px';
+            worryNode.style.height = '100px';
+            worryNode.style.bottom = '-120px';
+            worryNode.style.left = `${Math.random() * 60 + 20}vw`;
+            worryNode.style.borderRadius = '16px';
+            worryNode.style.zIndex = '9999';
+
+            const textSpan = document.createElement('span');
+            textSpan.textContent = worryText.length > 30 ? worryText.substring(0, 27) + "..." : worryText;
+            textSpan.className = 'text-xs leading-tight text-slate-100 drop-shadow-md';
+            worryNode.appendChild(textSpan);
+
+            layer.appendChild(worryNode);
+
+            if (action === 'float') {
+                worryNode.classList.add('floating-worry');
+                showToast("Düşünce uzayın derinliklerine fırlatıldı ve kayboldu. 🪐");
+                setTimeout(() => worryNode.remove(), 8000);
+            } else if (action === 'pop') {
+                worryNode.style.bottom = '40vh';
+                worryNode.style.transition = 'bottom 1s ease-out';
+                
+                setTimeout(() => {
+                    worryNode.innerHTML = "<span class='text-3xl animate-ping'>💥</span>";
+                    worryNode.style.backgroundColor = 'transparent';
+                    worryNode.style.border = 'none';
+                    worryNode.style.boxShadow = 'none';
+                    showToast("Zihnini kurcalayan durum başarıyla parçalandı! ⚡");
+                    setTimeout(() => worryNode.remove(), 700);
+                }, 1100);
+            }
+
+            input.value = "";
+        }
+
+        // Web Audio API Synth / Chill Music
+        let audioCtx = null;
+        let activeSoundType = null;
+        let melodyInterval = null;
+        let rainNode = null;
+
+        function initAudio() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        function playNatureSound(type) {
+            initAudio();
+
+            if (activeSoundType === type) {
+                stopAllSounds();
+                return;
+            }
+
+            stopAllSounds();
+            activeSoundType = type;
+
+            if (type === 'melody') {
+                document.getElementById('btn-melody').innerHTML = "<i class='fa-solid fa-stop mr-1.5'></i> Durdur";
+                document.getElementById('btn-melody').classList.replace('bg-indigo-600', 'bg-slate-800');const chords = [
+                    [196.00, 246.94, 293.66, 392.00], // G major 7
+                    [220.00, 261.63, 329.63, 440.00], // A minor 7
+                    [164.81, 196.00, 246.94, 329.63]  // E minor 7
+                ];
+                let chordIndex = 0;
+
+                melodyInterval = setInterval(() => {
+                    const chord = chords[chordIndex];
+                    chord.forEach(note => {
+                        synthesizeTone(note, 2.5, 0.04);
+                    });
+                    chordIndex = (chordIndex + 1) % chords.length;
+                }, 3000);
+
+            } else if (type === 'rain') {
+                document.getElementById('btn-rain').innerHTML = "<i class='fa-solid fa-stop mr-1.5'></i> Durdur";
+                document.getElementById('btn-rain').classList.replace('bg-cyan-600', 'bg-slate-800');
+                
+                const bufferSize = audioCtx.sampleRate * 2;
+                const noiseBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+                const output = noiseBuffer.getChannelData(0);
+                for (let i = 0; i < bufferSize; i++) {
+                    output[i] = Math.random() * 2 - 1;
+                }
+
+                const whiteNoise = audioCtx.createBufferSource();
+                whiteNoise.buffer = noiseBuffer;
+                whiteNoise.loop = true;
+
+                const filter = audioCtx.createBiquadFilter();
+                filter.type = 'lowpass';
+                filter.frequency.value = 350;
+
+                const gain = audioCtx.createGain();
+                gain.gain.value = 0.12;
+
+                whiteNoise.connect(filter);
+                filter.connect(gain);
+                gain.connect(audioCtx.destination);
+
+                whiteNoise.start();
+                rainNode = { source: whiteNoise, gain: gain };
+            }
+        }
+
+        function synthesizeTone(freq, duration, volume) {
+            if (!audioCtx) return;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+
+            gain.gain.setValueAtTime(volume, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration);
+
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+
+            osc.start();
+            osc.stop(audioCtx.currentTime + duration);
+        }
+
+        // Sesleri Kapat
+        function stopAllSounds() {
+            if (melodyInterval) {
+                clearInterval(melodyInterval);
+                melodyInterval = null;
+            }
+            if (rainNode) {
+                try { rainNode.source.stop(); } catch(e) {}
+                rainNode = null;
+            }
+
+            document.getElementById('btn-melody').innerHTML = "<i class='fa-solid fa-play mr-1.5'></i> Akorları Başlat";
+            document.getElementById('btn-melody').classList.replace('bg-slate-800', 'bg-indigo-600');
+            
+            document.getElementById('btn-rain').innerHTML = "<i class='fa-solid fa-cloud-showers-heavy mr-1.5'></i> Yağmuru Aç";
+            document.getElementById('btn-rain').classList.replace('bg-slate-800', 'bg-cyan-600');
+
+            activeSoundType = null;
+        }
+
+        // Nefes Egzersiz Döngüsü
+        const breathingText = document.getElementById('breathing-text');
+        let breathState = 0;
+        setInterval(() => {
+            if (breathState === 0) {
+                breathingText.textContent = "Nefes al... 💨";
+                breathState = 1;
+            } else {
+                breathingText.textContent = "Yavaşça ver... 🍃";
+                breathState = 0;
+            }
+        }, 4000);
+
+        // Mod Kaydedici
+        function logMood(mood, emoji) {
+            const list = document.getElementById('mood-history-list');
+            if (moodLog.length === 0) list.innerHTML = "";
+
+            const today = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+            moodLog.unshift({ mood, emoji, time: today });
+
+            const div = document.createElement('div');
+            div.className = 'px-3 py-2 bg-slate-900 rounded-xl border border-slate-800 flex items-center justify-between text-slate-300 animate-fade-in';
+            div.innerHTML = `<span>${emoji} ${mood}</span> <span class="text-[9px] text-slate-500">${today}</span>`;
+            
+            list.insertBefore(div, list.firstChild);
+            showToast(`Durumun "${mood}" olarak kaydedildi.`);
+        }
+
+        // Günün Fikri Çekimi
+        function drawSweetCard() {
+            const display = document.getElementById('card-display');
+            const emojiEl = document.getElementById('card-emoji');
+            const textEl = document.getElementById('card-text');
+
+            display.style.transform = 'scale(0.95) rotate(-2deg)';
+            
+            setTimeout(() => {
+                const randomCard = coolCards[Math.floor(Math.random() * coolCards.length)];
+                emojiEl.textContent = randomCard.emoji;
+                textEl.textContent = randomCard.text;
+                display.style.transform = 'scale(1) rotate(0deg)';
+            }, 180);
+        }
+
+        // Sohbeti Sıfırla
+        function clearChat() {
+            chatHistory = [];
+            const chatBox = document.getElementById('chat-box');
+            chatBox.innerHTML = `
+                <div class="flex gap-3 items-start animate-fade-in">
+                    <div class="w-8 h-8 rounded-lg bg-indigo-950/80 text-indigo-400 flex items-center justify-center font-bold text-xs shrink-0 border border-indigo-800/20">B</div>
+                    <div class="p-3 bg-slate-900 text-slate-300 rounded-2xl rounded-tl-none max-w-[85%] border border-slate-800/50 leading-relaxed">
+                        Sohbet geçmişini ve hafızamı sıfırladım dostum. Ulaş'ın yazdığı kodlar taptaze bir başlangıç yapmamızı sağladı, konuşmaya hazır mısın? 🪐
+                    </div>
+                </div>
+            `;
+            showToast("Hafıza sıfırlandı.");
+        }
+
+        // Toast
+        function showToast(message) {
+            const toast = document.getElementById('custom-toast');
+            toast.textContent = message;
+            toast.classList.remove('opacity-0');
+            toast.classList.add('opacity-100');
+
+            setTimeout(() => {
+                toast.classList.remove('opacity-100');
+                toast.classList.add('opacity-0');
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
+                    
